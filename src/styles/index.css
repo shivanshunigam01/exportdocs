@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #0b1020;
+  color: #e2e8f0;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.scrollbar::-webkit-scrollbar { width: 8px; height: 8px; }
+.scrollbar::-webkit-scrollbar-thumb { background: #2a345f; border-radius: 4px; }
+.scrollbar::-webkit-scrollbar-track { background: transparent; }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed active:scale-95; }
+  .btn-primary { @apply btn bg-grad-primary text-white shadow-glow hover:opacity-95; }
+  .btn-secondary { @apply btn bg-surface2 text-slate-100 border border-border hover:bg-surface; }
+  .btn-ghost { @apply btn text-slate-300 hover:bg-surface2; }
+  .btn-danger { @apply btn bg-danger/15 text-danger border border-danger/30 hover:bg-danger/25; }
+  .card { @apply bg-surface border border-border rounded-2xl shadow-card; }
+  .input { @apply w-full px-3.5 py-2.5 rounded-xl bg-surface2 border border-border text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/30 transition; }
+  .label { @apply block text-xs font-medium text-slate-400 mb-1.5 uppercase tracking-wider; }
+  .chip { @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium; }
+}
+
+.glass { backdrop-filter: blur(12px); background: rgba(18,25,51,0.7); }
+
+/* fade-in */
+@keyframes fadeUp { from {opacity:0; transform:translateY(8px);} to {opacity:1; transform:none;} }
+.animate-fade-up { animation: fadeUp .35s ease-out both; }
